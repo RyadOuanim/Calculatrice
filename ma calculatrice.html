@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Ma calculatrice</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    background-color: #eee;
+    text-align: center;
+  }
+  .calculatrice {
+    width: 260px;
+    margin: 50px auto;
+    padding: 15px;
+    background-color: #333333;
+    border-radius: 10px;
+  }
+  #ecran {
+    width: 100%;
+    height: 50px;
+    font-size: 24px;
+    text-align: right;
+    margin-bottom: 10px;
+    box-sizing: border-box;
+  }
+  button {
+    width: 55px;
+    height: 55px;
+    margin: 3px;
+    font-size: 20px;
+    border-radius: 5px;
+    border: none;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #bbbbbb;
+  }
+  .orange {
+    background-color: orange;
+  }
+  .rouge {
+    background-color: tomato;
+  }
+</style>
+</head>
+<body>
+  <div class="calculatrice">
+    <!-- L'écran -->
+    <input type="text" id="ecran" value="" readonly>
+    <!-- Les boutons : onclick -->
+    <div>
+      <button onclick="ajouter('7')">7</button>
+      <button onclick="ajouter('8')">8</button>
+      <button onclick="ajouter('9')">9</button>
+      <button class="orange" onclick="ajouter('/')">÷</button>
+    </div>
+    <div>
+      <button onclick="ajouter('4')">4</button>
+      <button onclick="ajouter('5')">5</button>
+      <button onclick="ajouter('6')">6</button>
+      <button class="orange" onclick="ajouter('*')">×</button>
+    </div>
+    <div>
+      <button onclick="ajouter('1')">1</button>
+      <button onclick="ajouter('2')">2</button>
+      <button onclick="ajouter('3')">3</button>
+      <button class="orange" onclick="ajouter('-')">−</button>
+    </div>
+    <div>
+      <button onclick="ajouter('0')">0</button>
+      <button onclick="ajouter('.')">.</button>
+      <button class="rouge" onclick="effacer()">C</button>
+      <button class="orange" onclick="ajouter('+')">+</button>
+    </div>
+    <div>
+      <button class="orange" style="width: 235px;" onclick="calculer()">=</button>
+    </div>
+  </div>
+<script>
+  // On récupère l'écran pour pouvoir le modifier
+  var ecran = document.getElementById("ecran");
+  // Ajoute un chiffre ou un signe à l'écran
+  function ajouter(valeur) {
+    ecran.value = ecran.value + valeur;
+  }
+  // Vide l'écran
+  function effacer() {
+    ecran.value = "";
+  }
+  // Calcule le résultat
+  function calculer() {
+    // eval() calcule le texte écrit à l'écran
+    ecran.value = eval(ecran.value);
+  }
+</script>
+</body>
+</html>
